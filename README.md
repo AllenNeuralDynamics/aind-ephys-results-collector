@@ -36,7 +36,7 @@ The output of this capsule in the `results/` folder contains the following folde
 
 In addition, the following JSON files are produced:
 
-- `visualization_output.json`: collected visualization links from visualization
+- `visualization_output.json`: collected visualization links from visualization (only written if any Figpack links were produced)
 - `data_description.json`: `DerivedDataDescription` object from [aind-data-schema](https://aind-data-schema.readthedocs.io/en/stable/) package
 - `processing.json`: `Processing` object from [aind-data-schema](https://aind-data-schema.readthedocs.io/en/stable/) package
 - other JSON files, propagated from input data (including, `subject.json`, `session.json`, etc.)

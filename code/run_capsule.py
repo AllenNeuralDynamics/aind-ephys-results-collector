@@ -423,9 +423,16 @@ def run() -> None:
         logging.info(f"\t{recording_name}")
         with open(visualization_json_file, "r") as f:
             visualization_dict = json.load(f)
+        if len(visualization_dict) == 0:
+            logging.info(f"\t\tNo visualization links for {recording_name}. Skipping")
+            continue
         visualization_output[recording_name] = visualization_dict
-    with open(results_folder / "visualization_output.json", "w") as f:
-        json.dump(visualization_output, f, indent=4)
+    # Figpack links are only produced when FIGPACK_API_KEY is set: skip the output if there are none
+    if len(visualization_output) > 0:
+        with open(results_folder / "visualization_output.json", "w") as f:
+            json.dump(visualization_output, f, indent=4)
+    else:
+        logging.info("\tNo visualization links found. Skipping visualization_output.json")
 
     # Visualization folders
     visualization_folders = [
